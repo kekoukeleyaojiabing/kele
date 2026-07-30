@@ -506,5 +506,9 @@ function init() {
   renderFoodPicker();
   renderHome();
   switchView('home');
+  // 注册 Service Worker，支持“安装为 App”与离线使用
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
 }
 init();

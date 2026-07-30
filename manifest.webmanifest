@@ -1,0 +1,14 @@
+{
+  "name": "小绿工作台",
+  "short_name": "工作台",
+  "description": "个人轻量生活台：闪念、健身、咪西、电影",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f3ea",
+  "theme_color": "#3c5740",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
