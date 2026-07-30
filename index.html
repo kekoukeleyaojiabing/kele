@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#e8f0e3" />
+  <title>小绿工作台 · 个人轻量生活台</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 左侧固定导航 / 移动端底部导航 -->
+    <aside class="sidebar">
+      <div class="side-avatar" id="sideAvatar" title="工作台头像">
+        <div class="avatar-ring">
+          <span class="avatar-emoji">🌿</span>
+        </div>
+        <div class="avatar-name">我的工作台</div>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-ico">🏠</span><span class="nav-label">工作台</span>
+        </button>
+        <button class="nav-item" data-view="flash">
+          <span class="nav-ico">💡</span><span class="nav-label">闪念</span>
+        </button>
+        <button class="nav-item" data-view="fitness">
+          <span class="nav-ico">🏋️</span><span class="nav-label">健身</span>
+        </button>
+        <button class="nav-item" data-view="food">
+          <span class="nav-ico">🍃</span><span class="nav-label">咪西</span>
+        </button>
+        <button class="nav-item" data-view="movie">
+          <span class="nav-ico">🎬</span><span class="nav-label">电影</span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <button class="mode-toggle" id="modeToggle" title="切换记录模式">
+          <span class="mode-dot"></span>
+          <span class="mode-text">累积模式</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main" id="main">
+      <!-- 顶部小条（移动端显示当前页标题） -->
+      <header class="topbar">
+        <span class="topbar-title" id="topbarTitle">工作台</span>
+        <span class="topbar-mode" id="topbarMode"></span>
+      </header>
+
+      <!-- 工作台首页 -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="clock-card">
+            <div class="clock-time" id="clockTime">--:--:--</div>
+            <div class="clock-date" id="clockDate">----年--月--日 星期-</div>
+          </div>
+          <div class="checkin-card" id="checkinCard">
+            <button class="checkin-btn" id="checkinBtn">
+              <span class="checkin-ico">✓</span>
+              <span class="checkin-txt">今日打卡</span>
+            </button>
+            <div class="checkin-meta">
+              <span id="checkinStreak">连续 0 天</span>
+              <span id="checkinMonth">本月 0 次</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-cn" id="quoteCn">加载中…</div>
+          <div class="quote-en" id="quoteEn"></div>
+          <div class="quote-tag" id="quoteTag"></div>
+        </div>
+
+        <div class="home-grid">
+          <div class="mini-card" id="miniFlash">
+            <div class="mini-ico">💡</div>
+            <div class="mini-body"><div class="mini-title">闪念</div><div class="mini-sub" id="miniFlashSub">0 条记录</div></div>
+          </div>
+          <div class="mini-card" id="miniFitness">
+            <div class="mini-ico">🏋️</div>
+            <div class="mini-body"><div class="mini-title">今日训练</div><div class="mini-sub" id="miniFitnessSub">尚未安排</div></div>
+          </div>
+          <div class="mini-card" id="miniFood">
+            <div class="mini-ico">🍃</div>
+            <div class="mini-body"><div class="mini-title">今日摄入</div><div class="mini-sub" id="miniFoodSub">0 kcal</div></div>
+          </div>
+          <div class="mini-card" id="miniMovie">
+            <div class="mini-ico">🎬</div>
+            <div class="mini-body"><div class="mini-title">电影</div><div class="mini-sub" id="miniMovieSub">0 部</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 闪念 -->
+      <section class="view" id="view-flash">
+        <div class="view-head">
+          <h2>闪念</h2>
+          <p class="view-desc">灵感稍纵即逝，先记下再说。</p>
+        </div>
+        <div class="tag-bar" id="tagBar"></div>
+        <div class="list-wrap" id="flashList"></div>
+
+        <!-- 底部输入框 -->
+        <div class="flash-input">
+          <div class="tag-pick" id="tagPick"></div>
+          <div class="input-row">
+            <input type="text" id="flashText" placeholder="蹦出来的想法，写在这里…" maxlength="300" />
+            <button id="flashAdd">记录</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 健身 -->
+      <section class="view" id="view-fitness">
+        <div class="view-head">
+          <h2>健身 · 一周计划</h2>
+          <p class="view-desc">点选某天，安排今天的训练动作与组数。</p>
+        </div>
+        <div class="week-grid" id="weekGrid"></div>
+        <div class="day-detail" id="dayDetail"></div>
+      </section>
+
+      <!-- 咪西 -->
+      <section class="view" id="view-food">
+        <div class="view-head">
+          <h2>咪西 · 饮食</h2>
+          <p class="view-desc">拍下餐食，记录热量，听听身体怎么说。</p>
+        </div>
+
+        <div class="food-add">
+          <label class="photo-btn" for="foodPhoto">
+            <span>📷 拍照 / 上传餐食</span>
+            <input type="file" id="foodPhoto" accept="image/*" hidden />
+          </label>
+          <div class="food-form">
+            <select id="foodPicker"></select>
+            <input type="number" id="foodQty" placeholder="份量(份)" value="1" min="0.5" step="0.5" />
+            <button id="foodAdd">添加</button>
+          </div>
+        </div>
+        <div class="food-photo-prev" id="foodPhotoPrev"></div>
+
+        <div class="food-today">
+          <div class="food-kcal">
+            <div class="kcal-num" id="foodKcalNum">0</div>
+            <div class="kcal-unit">kcal 今日累计</div>
+          </div>
+          <ul class="food-list" id="foodList"></ul>
+        </div>
+
+        <div class="body-card">
+          <div class="body-row">
+            <label>体重(kg)<input type="number" id="weightInput" placeholder="--" step="0.1" /></label>
+            <label>体脂(%)<input type="number" id="fatInput" placeholder="--" step="0.1" /></label>
+            <button id="bodySave">保存</button>
+          </div>
+          <div class="body-latest" id="bodyLatest"></div>
+        </div>
+
+        <div class="advice-card" id="adviceCard">
+          <div class="advice-title">💬 今日建议</div>
+          <div class="advice-body" id="adviceBody">先记录今天的训练与饮食，我会给你一些建议。</div>
+        </div>
+      </section>
+
+      <!-- 电影 -->
+      <section class="view" id="view-movie">
+        <div class="view-head">
+          <h2>电影 · 影像笔记</h2>
+          <p class="view-desc">上传截图或剧照，记下看过的片子与当下想法。</p>
+        </div>
+
+        <div class="movie-add">
+          <label class="photo-btn" for="moviePhoto">
+            <span>📷 上传截图 / 剧照</span>
+            <input type="file" id="moviePhoto" accept="image/*" hidden />
+          </label>
+          <div class="movie-form">
+            <input type="text" id="movieTitle" placeholder="片名" maxlength="60" />
+            <div class="movie-opts">
+              <div class="status-toggle" id="movieStatus">
+                <button type="button" class="st active" data-st="watched">已看</button>
+                <button type="button" class="st" data-st="wish">想看</button>
+              </div>
+              <div class="star-input" id="movieStars" title="评分">
+                <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+              </div>
+            </div>
+            <textarea id="movieNote" placeholder="一些想法…" maxlength="300"></textarea>
+            <button id="movieAdd">保存</button>
+          </div>
+          <div class="food-photo-prev" id="moviePhotoPrev"></div>
+        </div>
+
+        <div class="movie-list" id="movieList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 通用弹层（健身动作选择 / 闪念编辑） -->
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
