@@ -473,8 +473,8 @@ function delMovie(id) {
 }
 
 /* ============ 弹层 ============ */
-function openModal(node) { $('#modal').innerHTML = ''; $('#modal').appendChild(node); $('#modalMask').hidden = false; }
-function closeModal() { $('#modalMask').hidden = true; }
+function openModal(node) { $('#modal').innerHTML = ''; $('#modal').appendChild(node); $('#modalMask').classList.add('open'); }
+function closeModal() { $('#modalMask').classList.remove('open'); }
 
 /* ============ 通用 ============ */
 function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }

@@ -20,7 +20,7 @@ body{
   font-size:15px;
   line-height:1.5;
 }
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;touch-action:manipulation}
 input,select{font-family:inherit;font-size:15px}
 
 /* ===== 布局 ===== */
@@ -48,9 +48,9 @@ input,select{font-family:inherit;font-size:15px}
 
 .side-nav{display:flex;flex-direction:column;gap:6px}
 .nav-item{
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  padding:11px 4px;border-radius:14px;color:var(--ink-soft);
-  transition:.2s;font-size:11px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:12px 4px;border-radius:14px;color:var(--ink-soft);
+  transition:.2s;font-size:11px;min-height:50px;
 }
 .nav-item .nav-ico{font-size:21px;line-height:1}
 .nav-item.active{color:var(--green-dark);background:var(--green-soft)}
@@ -58,8 +58,8 @@ input,select{font-family:inherit;font-size:15px}
 .mode-toggle{
   display:flex;align-items:center;justify-content:center;gap:5px;
   background:var(--green-soft);color:var(--green-dark);
-  border-radius:14px;padding:9px 4px;font-size:10px;width:100%;
-  white-space:nowrap;
+  border-radius:14px;padding:12px 6px;font-size:11px;width:100%;
+  white-space:nowrap;min-height:44px;touch-action:manipulation;
 }
 .mode-dot{width:8px;height:8px;border-radius:50%;background:var(--green-mid)}
 
@@ -243,11 +243,12 @@ input,select{font-family:inherit;font-size:15px}
 .movie-meta{display:flex;align-items:center;gap:10px;margin-top:8px}
 .movie-time{font-size:11px;color:var(--ink-soft)}
 .movie-actions{margin-left:auto;display:flex;gap:12px}
-.movie-actions button{font-size:12px;color:var(--ink-soft)}
+.movie-actions button{font-size:13px;color:var(--ink-soft);padding:8px 10px;min-height:36px;min-width:36px}
 .movie-actions .del{color:#c97b6e}
 
 /* ===== 弹层 ===== */
-.modal-mask{position:fixed;inset:0;background:rgba(60,87,64,.35);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.modal-mask{display:none;position:fixed;inset:0;background:rgba(60,87,64,.35);align-items:flex-end;justify-content:center;z-index:50}
+.modal-mask.open{display:flex}
 @media(min-width:760px){.modal-mask{align-items:center}}
 .modal{background:var(--beige-2);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px;max-height:80vh;overflow:auto}
 @media(min-width:760px){.modal{border-radius:22px}}
